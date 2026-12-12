@@ -1,0 +1,6 @@
+# Only the tutor skills are published; everything else in ~/.claude/skills stays local.
+/*
+!/.gitignore
+!/README.md
+!/engineering-tutor/
+!/sigma/
