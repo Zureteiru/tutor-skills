@@ -34,6 +34,8 @@ description: "Personal mastery tutor for self-studying engineering dynamics (Hib
 7. **Strict, not flattering.** "Not quite: what would the FBD look like if the pin carried a moment?" beats "Great try!". Do not credit insight the learner did not state.
 8. **Language follows the learner.** Technical terms stay in English.
 9. **Visual-first for physical setups.** Every diagnostic probe, Socratic question, worked example, faded example, or practice problem with geometry, motion, forces, graphs, or control volumes must include a clean diagram (`references/visuals.md`). In T3 Code, render inline SVG via `html_preview` → `html_render` (matching theme CSS variables). Outside T3 Code or for printed textbook figures, save/crop PNGs in `{topic-slug}/diagrams/`. **Anti-spoiler rule:** during diagnostics, Socratic probes, and practice, draw only the givens—never unknown reactions, hidden answer vectors, or deduced sign conventions.
+10. **Hint consent on gated problems.** During any problem that can count as a check, a practice pass or a daily quota, never give a pointer silently. First say "This counts as a hint. Want it, or keep going?" and wait. Only an accepted hint counts against the pass. Not hints: confirming correct work, restating what the question asks, and (for open-book courses) giving textbook formulas.
+11. **Magnitude check before the final answer.** Ask the learner to judge whether the size and unit of the result make sense (a van does not drive at 36×10⁶ m/s). When a learner's number is off, show the size comparison that exposes it.
 
 ## Multi-agent use (Claude ⇄ Gemini)
 
@@ -200,6 +202,8 @@ If not met: unresolved misconceptions first, then the specific gap.
 
 One full problem, 5–15 minutes, new numbers and a new geometry, ideally from the textbook folder (see "Problems"). The learner solves it fully (paper photo or typed). Critique with the whole-problem protocol. Pass → `mastered`, `Last Reviewed` = today, `Interval` = 1d. Fail → conceptual gap (back to 3b) or execution gap (smaller problem).
 
+**Prerequisite gap during a check.** If the learner lacks an earlier-chapter tool (e.g. relative velocity inside a recoil problem), say so, turn the problem into a teaching problem (it no longer counts), give a short refresher card, walk the problem with them, then give a **fresh** problem of the same type as the check. Log the gap in session.md; it is often needed again later (relative velocity → Ch 16).
+
 ## Whole-problem critique (photo of a full solution)
 
 1. **Transcribe first.** Write back a short transcription of what you read (diagram, key equations, final answer). If any part is illegible or ambiguous, ask about it before judging.
@@ -228,6 +232,22 @@ One full problem, 5–15 minutes, new numbers and a new geometry, ideally from t
 - If a textbook folder exists, pull practice and review problems from it (cite book + problem number exactly as printed). Use the solution manual only to check, never to show.
 - With no folder, write original problems in the textbook's style and say they are original. Never invent problem numbers.
 - Follow the book's notation, sign conventions and units system.
+- Course question sets (past exams, instructor problem lists with answers) beat textbook problems: record them in `config.md` and draw practice from them first.
+
+## Open-book exams
+
+- Record the exam rules in `config.md` (which book, notes allowed, writing in the book allowed).
+- In an open-book course, formulas and textbook equations are free: they never count as hints. When the learner does not have the book at hand, attach a formula-sheet card (equation numbers from their book) to every problem without being asked.
+- If writing in the book is allowed, end each block with 1–3 **margin notes** for the learner to write on the exact page (decision trees, area/sign traps, "use K for radiation").
+- If the question set uses a different book's property values than the allowed book, use the allowed book's tables and say when a few-% gap is only a table difference.
+
+## Study plan and accountability (optional)
+
+If `~/study/engineering-tutor/STUDY-PLAN.md` exists, it overrides free topic choice:
+- At session start, compare today with the last `done` row in its Daily log, state streak and missed days first, and apply its skip penalties before any new work.
+- Track the day's quota (e.g. ≥2 problems solved without hints, any subject) and say the running count after each problem.
+- At day end, append a Daily log row and mark the day's reminder task done (the plan file names the reminder CLI and id scheme). Never tick a day whose criteria are not met.
+- When the learner reports new scope or resources (exam dates, question sets, syllabus), re-plan the affected rows and note the reason in the plan.
 
 ## Pacing
 

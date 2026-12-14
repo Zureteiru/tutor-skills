@@ -6,6 +6,9 @@ Include a clean diagram on every diagnostic probe, Socratic question, worked exa
 ## 2. Delivery Channels (Environment-Aware)
 - **T3 Code (preferred):** Render inline HTML + `<svg viewBox="...">` via `html_preview` first, inspect the returned screenshot PNG with `read_file` for zero overlap or clipping, then display inline with `html_render` (`height: contentHeight`). Do not announce or restate the rendered visual in chat text.
 - **Textbook / ProblemSet figures:** Crop directly from the PDF into `{topic-slug}/diagrams/{problem-id}.png` using PyMuPDF, inspect the PNG with `read_file`, and either embed via Markdown (`![fig](abs/path.png)`) or include the absolute path inside an `html_render` card.
+- **Text above, card below (T3):** `html_render` always appears above the final reply. When the learner should read text before the card, send that text with `send_to_user` first, then call `html_render`, then end with at most one short line.
+- **Textbook figure inside a card:** embed the cropped PNG as a base64 `data:image/png` URI in an `<img>` inside the card (white background box so the book art stays readable in dark mode).
+- **Answer leaks:** T3 Code / Claude Code "prompt suggestions" (Tab ghost text) predict the learner's next reply and can show the answer. Turn them off with `"promptSuggestionEnabled": false` and env `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false` in settings.json.
 - **Non-T3 fallback:** Save a clean matplotlib PNG (`matplotlib.use("Agg")`) to `{topic-slug}/diagrams/{name}.png` and embed with Markdown image syntax.
 
 ## 3. T3 Code HTML & SVG Rules
@@ -18,6 +21,13 @@ Include a clean diagram on every diagnostic probe, Socratic question, worked exa
   - Axes, datums, dashed guides, reference lines: `var(--muted-foreground)`.
   - Unknowns (`?`), contradictions, error highlights: `var(--destructive)` or `var(--warning)`.
 - Typography & sizing: `var(--font-sans)` for labels, `var(--font-mono)` for numbers/units, minimum `12px` text inside SVGs, explicit `viewBox` with `width: 100%; height: auto; display: block;`, and unique `<marker>` IDs per color and panel (`id="arrow-v-p1"`).
+
+- The file passed to `html_preview` / `html_render` must be a full document starting with `<!doctype html>`.
+- Arrowheads: `markerUnits="userSpaceOnUse"` with ~10–12 px markers, or heads scale with stroke width and become huge.
+- Equations: native MathML (`<math display="block" displaystyle="true">`, ~25–27 px, serif italic), not monospace text. In chat Markdown use plain `$...$` / `$$...$$`; never `\Large` or other size macros (T3 flags them).
+
+### Card style (learner-preferred)
+One outer card: bold title + grey subtitle with the givens; the figure; a row of given "chips" (`var(--secondary)`, mono). For impulse-momentum a 3-panel `State 1 + Impulse = State 2` row with dashed `?` slots. Then stacked step boxes: completed steps = filled `var(--secondary)`; learner's turn = dashed `var(--destructive)` border with the unknown as a large `? `. Every worked/faded card has a **"Why this equation?"** box that says which givens select the principle. Keep one problem or step group per card (ADHD-friendly chunking).
 
 ## 4. Anti-Spoiler Checklist
 - **Diagnostic / Socratic / Practice:** Draw ONLY givens (geometry, physical states, given speeds/vectors, given $F(t)$ or $v(t)$ curves). Mark unknown targets with `?`. Never draw unknown FBD reactions, hidden answer vectors (e.g., $\Delta\mathbf{p}$), deduced sign conventions, or shaded integral areas when the learner must deduce them.
