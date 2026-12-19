@@ -78,13 +78,27 @@ Shared terminology table so Codex and Claude use identical Turkish mappings acro
 
 ---
 
-## 5. `~/TandemStudy/AGENTS.md` and `~/TandemStudy/CLAUDE.md` Templates
+## 5. Global `~/.codex/AGENTS.md` Auto-Trigger Block + Workspace `AGENTS.md` / `CLAUDE.md`
 
-### `AGENTS.md`
+### Global `~/.codex/AGENTS.md` block (append if file exists; update in place if block already exists)
+```markdown
+<!-- tandem-study:start -->
+# Tandem Study (Automatic Mode)
+
+The user is non-technical and uses Codex exclusively in Turkish. Never ask them to use slash commands, run terminal commands, or edit/move files manually.
+
+Whenever the user starts a study/research/engineering question, drops PDFs/slides/notes/images, names a folder or file to inspect, asks for an explanation or visual/diagram, asks about past study topics, or asks to change their study preferences:
+1. Silently load `~/TandemStudy/preferences.md`, `~/TandemStudy/index.md`, and `~/TandemStudy/glossary.md`.
+2. Follow `~/.agents/skills/tandem-study/SKILL.md` automatically (Claude Opus deep analysis + media + persistent memory + strict Turkish fact audit before showing the final answer).
+3. For trivial unrelated questions (for example, quick everyday translation or casual chat with no files/research), answer directly in clear Turkish without waking Claude unless asked.
+<!-- tandem-study:end -->
+```
+
+### `~/TandemStudy/AGENTS.md`
 ```markdown
 # Tandem Study Workspace
 
-Follow the `tandem-study` skill (`~/.agents/skills/tandem-study/SKILL.md`).
+Follow the `tandem-study` skill (`~/.agents/skills/tandem-study/SKILL.md`) automatically on every study or research message — never require slash commands.
 Always read `~/TandemStudy/preferences.md`, `~/TandemStudy/index.md`, and `~/TandemStudy/glossary.md` before answering.
 Communicate with the user exclusively in clear Turkish. Never ask the user to edit or move files manually.
 ```
