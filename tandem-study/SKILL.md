@@ -100,13 +100,13 @@ Use Deep Mode whenever ANY of these apply:
 - The question requires checking exact numbers, equations, figures, or caveats not already verified in `memory/`.
 - The user explicitly asks for Claude verification (*"Claude'a doğrulat"*, *"derin bak"*, *"detaylı analiz"*).
 
-### Quick Mode (Fast path for lightweight follow-ups)
+### Quick Mode (Fast path — pure rephrasing only)
 Use Quick Mode ONLY when ALL of these apply:
-- The user asks a simple follow-up about material already verified in `memory/` (for example, *"3. adımı daha basit anlat"*, *"buna günlük hayattan benzetme ver"*, *"kısa özet geç"*).
-- No new source facts, derivations, or numerical checks are required.
-- `preferences.md` does not force Deep Mode on every turn.
+- The user asks purely to rephrase, shorten, or slow down material already verified in `memory/` (for example, *"3. adımı daha sade cümleyle söyle"*, *"kısa özet geç"*).
+- Your answer introduces **zero** new factual claims, outside engineering facts, numbers, worked examples, or new physical analogies.
+- `preferences.md` does not set `always-verify` for follow-ups.
 
-In Quick Mode, answer directly in clear Turkish from `memory/` and `glossary.md`. If you notice any uncertainty about a source detail, escalate to Deep Mode automatically.
+If your follow-up adds **any** new example, physical analogy, rule of thumb, calculation, or background fact not already verified in `memory/`, run a Claude Opus verification check (Phase 3) before showing it. If unsure, escalate to Deep Mode automatically.
 
 ---
 
@@ -128,7 +128,7 @@ In Quick Mode, answer directly in clear Turkish from `memory/` and `glossary.md`
    - Exact absolute paths of all source files and existing `memory/` files to cross-reference.
    - Exact paths to `~/TandemStudy/preferences.md`, `~/TandemStudy/glossary.md`, `~/TandemStudy/index.md`, and `~/TandemStudy/topics/<topic-slug>/`.
    - Instructions for Claude to:
-     - Inspect large PDFs smartly (TOC/page count first via Python `pymupdf` or native PDF reading; never skip key tables/figures/equations).
+     - Use a **3-tier PDF strategy** for large/multi-PDF sets: (1) Python `pymupdf` first for page counts, TOC, and keyword search (zero LLM tokens); (2) explicitly authorized native **Haiku** subagents (`Agent`, `model: "haiku"`) for bulk prose skimming or parallel section scanning across large PDFs; (3) **Opus itself** directly reads all key equation, table, figure, and derivation pages, runs Python numerical checks, writes `memory/` notes, and builds visuals. Never delegate equations, figures, math checks, or audits to Haiku.
      - Verify any numerical calculations with Python.
      - Update `memory/` (source-cited factual notes in the source material's language with page numbers, exact formulas, assumptions, boundary conditions, units, and cross-references), plus `index.md` and `glossary.md`.
      - Generate clean, self-contained visuals into `media/` when helpful (or per `preferences.md`), following T3 Code's `html_render` theme CSS variable rules for HTML visuals or crisp high-DPI PNGs/SVGs for plots.
@@ -150,9 +150,11 @@ In Quick Mode, answer directly in clear Turkish from `memory/` and `glossary.md`
 1. Send your complete Turkish draft to the **same** Claude thread using `t3_thread_send` (`threadId: <claude_thread_id>`, `mode: "auto"`).
    - If `t3_thread_send` fails because the thread cannot be continued, start a fresh `delegate_task` (`role: "review"`, `isolation: "shared"`) and include the `memory/` file paths so Claude verifies against the saved notes and sources.
 2. Use the **Claude Audit Prompt** from `references/templates.md`:
-   - Instruct Claude to audit the Turkish draft strictly against the sources and `memory/` for:
+   - Instruct Claude to audit **every claim** in the Turkish draft — both against the source materials/`memory/` AND any outside engineering facts, extra examples, rules of thumb, or physical analogies Codex added on its own:
      - `[MISSING]` omitted critical facts, assumptions, boundary conditions, units, or cross-references.
-     - `[WRONG]` factual, mathematical, logical, sign, or unit errors.
+     - `[WRONG]` factual, mathematical, logical, sign, or unit errors (including wrong outside claims added by Codex).
+     - `[UNSUPPORTED]` extra claims, rules of thumb, or numbers introduced by Codex that are unverified or conflict with engineering fundamentals.
+     - `[MISLEADING-ANALOGY]` a physical analogy or intuition introduced by Codex that breaks down or teaches the wrong physical mechanism (require adding the exact limit or replacing the analogy).
      - `[TERM]` mistranslated or misleading Turkish technical terms.
      - `[MEDIA]` mismatch between generated visuals and text.
    - Instruct Claude: **Do NOT critique or rewrite Codex's explanation style or tone.** Reply with exact word `APPROVED` if zero defects exist, or `REVISIONS_NEEDED` plus a numbered defect list with exact factual fixes.
@@ -185,6 +187,7 @@ The user never edits files. Detect natural Turkish requests and handle them imme
 | *"İngilizce terimleri parantezde verme" / "Terimleri İngilizce bırak"* | Update terminology rule in `preferences.md`. Confirm in 1 Turkish sentence. |
 | *"Görselleri sadece ben isteyince yap" / "Her konuda şema çiz"* | Update visual frequency in `preferences.md`. Confirm in 1 Turkish sentence. |
 | *"Claude ayarını xhigh yap" / "Daha hızlı model kullan"* | Check `orchestrator_capabilities`, update `claude_model` / `claude_effort` in `preferences.md`. Confirm in 1 Turkish sentence. |
+| *"Her cevabı Claude doğrulasın" / "Hızlı takip cevaplarını aç"* | Toggle follow-up mode between `always-verify` and `quick-rephrase-only` in `preferences.md`. Confirm in 1 Turkish sentence. |
 | *"Ayarlarımı göster"* | Read `preferences.md` and summarize settings cleanly in Turkish. |
 | *"Hafızada ne var?" / "Hangi konuları çalıştık?"* | Read `~/TandemStudy/index.md` and list topics + source counts in Turkish. |
 | *"Sözlüğü göster"* | Read `~/TandemStudy/glossary.md` and show terms cleanly. |
