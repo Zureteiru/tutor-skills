@@ -7,6 +7,7 @@ Each folder is a standalone skill (`SKILL.md` + `references/`).
 |---|---|
 | [`engineering-tutor`](engineering-tutor/SKILL.md) | 1-on-1 mastery tutor for engineering dynamics (Hibbeler) and heat transfer (Çengel). Diagnoses your level, builds a concept roadmap, teaches each method worked-example-first, critiques photos of handwritten solutions, checks every number with Python + `pint`, drills assumptions and offers parameter sims. |
 | [`sigma`](sigma/SKILL.md) | General Socratic tutor for any topic, based on Bloom's 2-Sigma mastery learning: Socratic questions, 80% mastery gate, misconception tracking, spaced repetition, HTML dashboards and concept maps. |
+| [`tandem-study`](tandem-study/SKILL.md) | Chat-only Codex ⇄ Claude Opus study and research assistant for T3 Code. Claude Opus analyzes PDFs, cross-references persistent memory, generates visuals, and audits accuracy; Codex explains everything in clear Turkish and handles all files/settings purely through chat. Includes copy-paste setup prompts in [`tandem-study/PROMPTS.md`](tandem-study/PROMPTS.md). |
 
 ## Install
 
@@ -16,7 +17,7 @@ Copy (or junction/symlink) a skill folder into your agent's skills folder:
 - Codex: `~/.agents/skills/<skill>/`
 - Gemini/Antigravity: `~/.gemini/config/skills/<skill>/`
 
-Then run `/engineering-tutor` or `/sigma`, or just ask to be tutored on a topic.
+Then run `/engineering-tutor`, `/sigma`, or `/tandem-study` (for `tandem-study`, see [`tandem-study/PROMPTS.md`](tandem-study/PROMPTS.md) for zero-setup Turkish copy-paste prompts).
 
 ## State
 
@@ -24,6 +25,7 @@ Progress is stored outside the skill, so several agents can share it:
 
 - `~/study/engineering-tutor/<topic>/`
 - `~/study/sigma/<topic>/`
+- `~/TandemStudy/` (preferences, glossary, memory index, topics, media)
 
 Both skills read an optional `~/study/engineering-tutor/HANDOFF.md` with rules for using two agents on the same topic (one active agent per topic, `session.md` as the only memory). If the file does not exist, the skills work alone as normal.
 
