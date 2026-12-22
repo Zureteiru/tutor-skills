@@ -20,7 +20,7 @@ Include a clean diagram on every diagnostic probe, Socratic question, worked exa
   - Force, impulse, and moment vectors (`F`, `W`, `N`, `M`): `var(--chart-2)`.
   - Axes, datums, dashed guides, reference lines: `var(--muted-foreground)`.
   - Unknowns (`?`), contradictions, error highlights: `var(--destructive)` or `var(--warning)`.
-- Typography & sizing: `var(--font-sans)` for labels, `var(--font-mono)` for numbers/units, minimum `12px` text inside SVGs, explicit `viewBox` with `width: 100%; height: auto; display: block;`, and unique `<marker>` IDs per color and panel (`id="arrow-v-p1"`).
+- Typography & sizing: `var(--font-sans)` for all text, including numbers and units, minimum `12px` text inside SVGs, explicit `viewBox` with `width: 100%; height: auto; display: block;`, and unique `<marker>` IDs per color and panel (`id="arrow-v-p1"`).
 
 - The file passed to `html_preview` / `html_render` must be a full document starting with `<!doctype html>`.
 - Arrowheads: `markerUnits="userSpaceOnUse"` with ~10–12 px markers, or heads scale with stroke width and become huge.
@@ -28,7 +28,7 @@ Include a clean diagram on every diagnostic probe, Socratic question, worked exa
 - Uniform text: every label, chip, hint and SVG `<text>` uses `var(--font-sans)` (no monospace anywhere). Never write `v_A1`-style underscores: use `<i>v</i><sub>A1</sub>` in HTML and `<tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">A1</tspan>` in SVG.
 
 ### Card style (learner-preferred)
-One outer card: bold title + grey subtitle with the givens; the figure; a row of given "chips" (`var(--secondary)`, mono). For impulse-momentum a 3-panel `State 1 + Impulse = State 2` row with dashed `?` slots. Then stacked step boxes: completed steps = filled `var(--secondary)`; learner's turn = dashed `var(--destructive)` border with the unknown as a large `? `. Every worked/faded card has a **"Why this equation?"** box that says which givens select the principle. Keep one problem or step group per card (ADHD-friendly chunking).
+One outer card: bold title + grey subtitle with the givens; the figure; a row of given "chips" (`var(--secondary)`). For impulse-momentum a 3-panel `State 1 + Impulse = State 2` row with dashed `?` slots. Then stacked step boxes: completed steps = filled `var(--secondary)`; learner's turn = dashed `var(--destructive)` border with the unknown as a large `? `. Every worked/faded card has a **"Why this equation?"** box that says which givens select the principle. Keep one problem or step group per card (ADHD-friendly chunking).
 
 ## 4. Anti-Spoiler Checklist
 - **Diagnostic / Socratic / Practice:** Draw ONLY givens (geometry, physical states, given speeds/vectors, given $F(t)$ or $v(t)$ curves). Mark unknown targets with `?`. Never draw unknown FBD reactions, hidden answer vectors (e.g., $\Delta\mathbf{p}$), deduced sign conventions, or shaded integral areas when the learner must deduce them.

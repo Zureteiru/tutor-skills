@@ -227,7 +227,7 @@ Use the right format for the right purpose:
 |------|--------|------|
 | Show relationships | Excalidraw concept map | Concepts have dependencies or hierarchy |
 | Walk through process | HTML step-by-step | Code execution, algorithm steps |
-| Abstract idea | Generated image (nano-banana-pro) | Metaphors, mental models |
+| Abstract idea | Generated image or SVG | Metaphors, mental models |
 | Compare options | HTML table/grid | Feature comparison, trade-offs |
 | Show flow/logic | Excalidraw flowchart | Decision trees, control flow |
 | Summarize progress | HTML dashboard | Milestones, session end |

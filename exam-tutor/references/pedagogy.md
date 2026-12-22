@@ -9,14 +9,14 @@ Benjamin Bloom (1984) found that students tutored 1-on-1 with mastery learning p
 
 ## Socratic Method Integration
 
-Never lecture. Instead:
+For a new method, follow the teaching ladder in SKILL.md. After that, use questions:
 - Ask questions that lead the learner to discover the answer
-- When they're stuck, don't explain — ask a simpler question
+- When they're stuck on a method they have already seen, ask a simpler question before you explain
 - When they answer correctly, don't just confirm — ask them to explain why
 
 ## Question Design Patterns
 
-### Diagnostic Questions (Step 1)
+### Diagnostic Questions (core rule 2)
 
 Purpose: Quickly map what the learner knows and doesn't know.
 
@@ -27,7 +27,7 @@ Purpose: Quickly map what the learner knows and doesn't know.
 | Prediction | "What do you think happens when...?" | Intuition level |
 | Explain-back | "Explain [concept] as if to a 10-year-old" | Depth of understanding |
 
-### Teaching Questions (Step 3)
+### Teaching Questions (tutor loop)
 
 | Pattern | When | Example |
 |---------|------|---------|
@@ -38,14 +38,14 @@ Purpose: Quickly map what the learner knows and doesn't know.
 | **Teach-back** | Confirming mastery | "Explain to me how [concept] works" |
 | **Connect** | Building knowledge graph | "How does [new concept] relate to [previous concept]?" |
 
-### Mastery Check Questions (Step 3g)
+### Mastery Check Questions (mastery gate)
 
 These should be synthesis-level:
 - Combine the current concept with 1-2 previous concepts
 - Require application, not just recall
 - Include at least one novel scenario not seen during teaching
 
-### Interleaving Questions (Step 3b)
+### Interleaving Questions
 
 Interleaving means mixing questions about old concepts into the current learning flow. Research (Rohrer & Taylor 2007, Dunlosky et al. 2013) shows interleaved practice improves long-term retention by ~43% compared to blocked practice.
 
@@ -155,9 +155,9 @@ Sigma uses a simplified SM-2 inspired schedule:
 | Event | Next Review Interval |
 |-------|---------------------|
 | Concept first mastered | 1 day |
-| Review: correct | Double the interval (1d → 2d → 4d → 8d → 16d → 32d) |
+| Review: correct | Double the interval (1d → 2d → 4d → 8d → 16d) |
 | Review: incorrect | Reset to 1 day |
-| Maximum interval | 32 days |
+| Maximum interval | 16 days |
 
 ### Review Question Design
 
@@ -171,7 +171,7 @@ Review questions should be:
 On `--resume`, before continuing new content:
 1. Identify all mastered concepts where `days_since_review >= review_interval`
 2. Sort by most overdue first
-3. Review max 5 concepts per session (don't turn the session into all review)
+3. Review max 6 concepts per day; the rest roll over (don't turn the session into all review)
 4. Adjust intervals based on results
 5. If a concept drops back to `in-progress`, address it before continuing forward
 
@@ -197,7 +197,7 @@ Good practice tasks for Sigma:
 
 Practice is NOT more Q&A. The key differences:
 
-| Dimension | Questions (3b) | Practice (3h) |
+| Dimension | Questions | Practice |
 |-----------|----------------|---------------|
 | Mode | Reactive (answer what's asked) | Generative (produce something new) |
 | Cognitive load | Recognition + recall | Planning + execution + self-monitoring |

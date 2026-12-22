@@ -39,7 +39,7 @@ Hoş geldin! Kurulum neredeyse bitti — anlatımı tamamen senin tarzına göre
 
 ## Orchestration
 - **Claude provider:** claudeAgent
-- **Claude model:** claude-opus-5-5
+- **Claude model:** <newest claude-opus-* model listed by orchestrator_capabilities>
 - **Claude effort:** high
 - **Max review rounds:** 2
 

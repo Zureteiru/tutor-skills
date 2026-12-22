@@ -11,7 +11,7 @@ Kullanıcı teknik biri değildir: ondan hiçbir zaman dosya düzenlemesini, ter
 
 ### Adım 1 — T3 Code ve Claude Bağlantısını Kontrol Et
 1. `orchestrator_capabilities` aracını çağır.
-2. Etkin bir Claude sağlayıcısı (`driverKind: "claudeAgent"`, tercihen `claude-opus-5-5` ve `effort: "high"`, yoksa listedeki en güçlü `claude-opus-*` modeli) olup olmadığını kontrol et.
+2. Etkin bir Claude sağlayıcısı (`driverKind: "claudeAgent"`, listedeki en yeni `claude-opus-*` modeli ve `effort: "high"`) olup olmadığını kontrol et.
 3. Eğer Claude kapalıysa veya bağlı değilse:
    - Kurulumun geri kalanına geçmeden önce T3 Code içinde Claude'u nereden açacağını 2–3 basit Türkçe adımda açıkla.
    - Kullanıcı "tamam, açtım" dediğinde tekrar kontrol edip devam et.

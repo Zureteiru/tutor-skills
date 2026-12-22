@@ -9,9 +9,9 @@ Benjamin Bloom (1984) found that students tutored 1-on-1 with mastery learning p
 
 ## Socratic Method Integration
 
-Never lecture. Instead:
+For a new method, follow the teaching ladder in SKILL.md. After that, use questions:
 - Ask questions that lead the learner to discover the answer
-- When they're stuck, don't explain — ask a simpler question
+- When they're stuck on a method they have already seen, ask a simpler question before you explain
 - When they answer correctly, don't just confirm — ask them to explain why
 
 ## Question Design Patterns
@@ -187,7 +187,7 @@ Good practice tasks for Sigma:
 
 | Property | Good | Bad |
 |----------|------|-----|
-| **Size** | 2-5 minutes | 30-minute project |
+| **Size** | 5-15 minutes | 30-minute project |
 | **Scope** | Tests one concept | Tests everything at once |
 | **Novelty** | New scenario, same concept | Repeat of a teaching example |
 | **Output** | Learner produces something | Learner answers more questions |

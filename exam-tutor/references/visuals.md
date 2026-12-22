@@ -20,7 +20,7 @@ Include a clean diagram on every diagnostic probe, Socratic question, worked exa
   - Force, impulse, and moment vectors (`F`, `W`, `N`, `M`): `var(--chart-2)`.
   - Axes, datums, dashed guides, reference lines: `var(--muted-foreground)`.
   - Unknowns (`?`), contradictions, error highlights: `var(--destructive)` or `var(--warning)`.
-- Typography & sizing: `var(--font-sans)` for labels, `var(--font-mono)` for numbers/units, minimum `12px` text inside SVGs, explicit `viewBox` with `width: 100%; height: auto; display: block;`, and unique `<marker>` IDs per color and panel (`id="arrow-v-p1"`).
+- Typography & sizing: `var(--font-sans)` for all text, including numbers and units, minimum `12px` text inside SVGs, explicit `viewBox` with `width: 100%; height: auto; display: block;`, and unique `<marker>` IDs per color and panel (`id="arrow-v-p1"`).
 
 - The file passed to `html_preview` / `html_render` must be a full document starting with `<!doctype html>`.
 - Arrowheads: `markerUnits="userSpaceOnUse"` with ~10–12 px markers, or heads scale with stroke width and become huge.
@@ -28,19 +28,19 @@ Include a clean diagram on every diagnostic probe, Socratic question, worked exa
 - Uniform text: every label, chip, hint and SVG `<text>` uses `var(--font-sans)` (no monospace anywhere). Never write `v_A1`-style underscores: use `<i>v</i><sub>A1</sub>` in HTML and `<tspan font-style="italic">v</tspan><tspan baseline-shift="sub" font-size="75%">A1</tspan>` in SVG.
 
 ### Card style (learner-preferred)
-One outer card: bold title + grey subtitle with the givens; the figure; a row of given "chips" (`var(--secondary)`, mono). For impulse-momentum a 3-panel `State 1 + Impulse = State 2` row with dashed `?` slots. Then stacked step boxes: completed steps = filled `var(--secondary)`; learner's turn = dashed `var(--destructive)` border with the unknown as a large `? `. Every worked/faded card has a **"Why this equation?"** box that says which givens select the principle. Keep one problem or step group per card (ADHD-friendly chunking).
+One outer card: bold title + grey subtitle with the givens; the figure; a row of given "chips" (`var(--secondary)`). For impulse-momentum a 3-panel `State 1 + Impulse = State 2` row with dashed `?` slots. Then stacked step boxes: completed steps = filled `var(--secondary)`; learner's turn = dashed `var(--destructive)` border with the unknown as a large `? `. Every worked/faded card has a **"Why this equation?"** box that says which givens select the principle. Keep one problem or step group per card (ADHD-friendly chunking).
 
 ## 4. Anti-Spoiler Checklist
 - **Diagnostic / Socratic / Practice:** Draw ONLY givens (geometry, physical states, given speeds/vectors, given $F(t)$ or $v(t)$ curves). Mark unknown targets with `?`. Never draw unknown FBD reactions, hidden answer vectors (e.g., $\Delta\mathbf{p}$), deduced sign conventions, or shaded integral areas when the learner must deduce them.
-- **Worked examples (3a):** Draw full textbook-standard diagrams (e.g., a 3-panel `[State 1] + [Impulse] = [State 2]`, or `[FBD] = [Kinetic Diagram]`, with explicit positive coordinate axes).
-- **Faded examples (3a):** Draw givens plus completed steps; mark learner-supplied vectors or terms as dashed `?` slots.
-- **Misconception counter-examples (3d):** Draw a side-by-side comparison exposing the contradiction (e.g., vector tip-to-tail $\mathbf{v}_2 - \mathbf{v}_1$ vs. scalar speed difference).
+- **Worked examples (ladder rungs a-b):** Draw full textbook-standard diagrams (e.g., a 3-panel `[State 1] + [Impulse] = [State 2]`, or `[FBD] = [Kinetic Diagram]`, with explicit positive coordinate axes).
+- **Faded examples (ladder rung c):** Draw givens plus completed steps; mark learner-supplied vectors or terms as dashed `?` slots.
+- **Misconception counter-examples (tutor loop step 4):** Draw a side-by-side comparison exposing the contradiction (e.g., vector tip-to-tail $\mathbf{v}_2 - \mathbf{v}_1$ vs. scalar speed difference).
 
 ## 5. Standard Diagram Templates
 - **Before / After motion:** Two stacked rows separated by a dashed divider; rigid wall/surface hatched; motion vectors in `var(--chart-1)`.
-- **3-Panel Impulse-Momentum (Worked 3a):** Three horizontal boxes `[m v₁] + [Σ ∫ F dt] = [m v₂]` with explicit `+x, +y` axes.
+- **3-Panel Impulse-Momentum (worked example):** Three horizontal boxes `[m v₁] + [Σ ∫ F dt] = [m v₂]` with explicit `+x, +y` axes.
 - **F(t) / v(t) curve:** Clean axes with labeled end ticks (`0`, `t₂`), smooth path in `var(--chart-2)` (or `var(--chart-1)` for velocity); no integral shading during questions.
-- **FBD = KD (Worked 3a):** Side-by-side `[Free Body Diagram]` (`var(--chart-2)` forces/moments) `=` `[Kinetic Diagram]` (`var(--chart-1)` `m a_G`, `I_G α`).
+- **FBD = KD (worked example):** Side-by-side `[Free Body Diagram]` (`var(--chart-2)` forces/moments) `=` `[Kinetic Diagram]` (`var(--chart-1)` `m a_G`, `I_G α`).
 - **Thermal / Control Volume:** Solid wall cross-sections (`var(--secondary)`), dashed control boundary (`var(--muted-foreground)`), heat/flow arrows (`var(--chart-2)` / `var(--chart-1)`).
 
 ## 6. PyMuPDF PDF Figure Cropping

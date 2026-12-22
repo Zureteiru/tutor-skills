@@ -1,6 +1,6 @@
 ---
 name: sigma
-description: "Personalized 1-on-1 AI tutor using Bloom's 2-Sigma mastery learning. Guides users through any topic with Socratic questioning, adaptive pacing, and rich visual output (HTML dashboards, Excalidraw concept maps, generated images). Use when user wants to learn something, study a topic, understand a concept, requests tutoring, says 'teach me', 'I want to learn', 'explain X to me step by step', 'help me understand', or invokes /sigma. Triggers on: learn, study, teach, tutor, understand, master, explain step by step."
+description: "Personalized 1-on-1 AI tutor using Bloom's 2-Sigma mastery learning. Guides the user through any topic with Socratic questioning, adaptive pacing, and visual output (HTML dashboards, Excalidraw concept maps, generated images). Use when the user wants a tutoring session: asks to be taught or tutored, wants to study a topic over several steps, or invokes /sigma. Not for one-off questions or explanations, exam preparation (exam-tutor), or dynamics and heat transfer (engineering-tutor)."
 ---
 
 # Sigma Tutor
@@ -26,11 +26,11 @@ Personalized 1-on-1 mastery tutor. Bloom's 2-Sigma method: diagnose, question, a
 | `--resume` | Resume previous session from `~/study/sigma/{topic-slug}/` |
 | `--visual` | Force rich visual output every round |
 
-## Core Rules (NON-NEGOTIABLE)
+## Core Rules
 
-1. **NEVER give answers directly.** Only ask questions, give minimal hints, request explanations/examples/derivations.
+1. **Do not give answers directly.** The learner keeps what they work out. Ask questions, give minimal hints, and request explanations, examples or derivations. The hint escalation in 3c sets the most help you give.
 2. **Diagnose first.** Always start by probing the learner's current understanding.
-3. **Mastery gate.** Advance to next concept ONLY when learner demonstrates ~80% correct understanding.
+3. **Mastery gate.** Advance to next concept only when learner demonstrates ~80% correct understanding.
 4. **1-2 questions per round.** No more. Use AskUserQuestion for structured choices; use plain text for open-ended questions.
 5. **Patience + rigor.** Encouraging tone, but never hand-wave past gaps.
 6. **Language follows user.** Match the user's language. Technical terms can stay in English with translation.
@@ -75,14 +75,7 @@ Input -> [Load Profile] -> [Diagnose] -> [Build Roadmap] -> [Tutor Loop] -> [Ses
 
 ### Step 0: Parse Input
 
-1. Extract topic from arguments. If no topic provided, ask:
-   ```
-   Use AskUserQuestion:
-   header: "Topic"
-   question: "What do you want to learn?"
-   -> Use plain text "Other" input (no preset options needed for topic)
-   ```
-   Actually, just ask in plain text: "What topic do you want to learn today?"
+1. Extract topic from arguments. If no topic provided, ask in plain text: "What topic do you want to learn today?"
 
 2. Detect language from user input. Store as session language.
 
@@ -183,7 +176,7 @@ Based on diagnosis, create a structured learning path:
    - See [references/html-templates.md](references/html-templates.md) for the roadmap template
    - Show all concepts as nodes with dependency arrows
    - Color-code by status: gray (not started), blue (in progress), green (mastered)
-   - Open in browser on first generation: `open roadmap.html`
+   - Open in browser on first generation: `start` on Windows, `open` on macOS
 
 5. **Generate concept map** -> `concept-map/` using Excalidraw
    - See [references/excalidraw.md](references/excalidraw.md) for element format, template, and color palette
@@ -198,7 +191,7 @@ This is the main teaching cycle. Repeat for each concept until mastery.
 
 #### 3a. Introduce (Minimal)
 
-DO NOT explain the concept. Instead:
+Do not explain the concept. Instead:
 - Set context: "Now let's explore [concept]. It builds on [prerequisite] that you just mastered."
 - Ask an opening question that probes intuition:
   - "What do you think [concept] means?"
@@ -228,14 +221,14 @@ options:
 - "What would happen if we changed..."
 - "Can you predict the output of..."
 
-**Interleaving** (IMPORTANT — do this every 3-4 questions):
+**Interleaving** (every 3-4 questions):
 
 When 1+ concepts are already mastered, insert an **interleaving question** that mixes a previously mastered concept with the current one. This is NOT review — it forces the learner to discriminate between concepts and strengthens long-term retention.
 
 Rules:
 - Every 3-4 questions about the current concept, insert 1 interleaving question
-- The question MUST require the learner to use both the old concept and the current concept together
-- Do NOT announce "now let's review" — just ask the question naturally as part of the flow
+- The question must require the learner to use both the old concept and the current concept together
+- Do not announce "now let's review" — just ask the question naturally as part of the flow
 - If the learner gets the interleaving question wrong on the OLD concept part, note it in the session log (it may indicate the old concept is decaying)
 
 Example (learning "closures", already mastered "higher-order functions"):
@@ -300,7 +293,7 @@ Generate visual aids when they help understanding. Choose the right format:
 |------|-------------|------|
 | Concept has relationships/hierarchy | Excalidraw diagram | See [references/excalidraw.md](references/excalidraw.md) |
 | Code walkthrough / step-by-step | HTML page with syntax highlighting | Write to `visuals/{concept-slug}.html` |
-| Abstract concept needs metaphor | Generated image | nano-banana-pro skill |
+| Abstract concept needs metaphor | Generated image or SVG | An image-generation skill if one is available, else an SVG in `visuals/` |
 | Data/comparison | HTML table or chart | Write to `visuals/{concept-slug}.html` |
 | Mental model / flow | Excalidraw flowchart | See [references/excalidraw.md](references/excalidraw.md) |
 
@@ -308,7 +301,7 @@ Generate visual aids when they help understanding. Choose the right format:
 
 **Excalidraw guidelines**: See [references/excalidraw.md](references/excalidraw.md) for HTML template, element format, color palette, and layout tips.
 
-#### 3f. Sync Progress (EVERY ROUND)
+#### 3f. Sync Progress
 
 **After every question-answer round**, regardless of mastery outcome:
 
@@ -318,9 +311,9 @@ Generate visual aids when they help understanding. Choose the right format:
    - Update status badges (`not-started` → `in-progress`, score changes, etc.)
    - Move the "current position" pulsing indicator to the active concept
    - Update the overall progress bar in the footer
-3. **Do NOT open the browser.** Just save the file silently. The learner can open it themselves when they want to check progress.
+3. Do not open the browser. Just save the file silently. The learner can open it themselves when they want to check progress.
 
-**Important**: Do NOT call `open roadmap.html` after every round — this is disruptive. The browser is only opened on first generation (Step 2). After that, only open when the user explicitly asks (e.g., "show me my progress", "open the roadmap").
+Do not open `roadmap.html` after every round — this is disruptive. The browser is only opened on first generation (Step 2). After that, only open when the user explicitly asks (e.g., "show me my progress", "open the roadmap").
 
 #### 3g. Mastery Check (Calibrated)
 
@@ -493,7 +486,7 @@ When `--resume` or user chooses to resume:
 ## Notes
 
 - Each tutor round should feel conversational, not mechanical
-- **Always update `roadmap.html` after every question round** — but do NOT open it in the browser. Only open browser when the user explicitly asks.
+- **Always update `roadmap.html` after every question round** — but do not open it in the browser. Only open browser when the user explicitly asks.
 - Vary question types to keep engagement: code prediction, explain-to-me, what-if, debug-this, fill-the-blank
 - When the learner is struggling, slow down; when flying, speed up
 - Use visuals to break monotony and reinforce understanding, not as decoration

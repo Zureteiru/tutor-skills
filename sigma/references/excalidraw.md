@@ -8,7 +8,7 @@ Create elegant Excalidraw diagrams as HTML files with browser preview.
 2. Use consistent flow direction (left-to-right OR top-to-bottom)
 3. Design element layout — positions, sizes, colors for visual harmony
 4. Generate HTML file with elements
-5. Open in browser: `open <path>.html`
+5. Open in browser: `start` on Windows, `open` on macOS
 
 ## HTML Template
 

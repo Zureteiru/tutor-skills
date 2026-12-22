@@ -1,6 +1,6 @@
 ---
 name: tandem-study
-description: "Automatic chat-only tandem research and study assistant in T3 Code (no slash commands needed): Codex is the Turkish speaker/explainer while Claude Opus is the deep analyst, PDF cross-referencer, media generator, and strict fact-checker. Zero manual file management: the user simply starts any Codex chat, drops files or names a folder in Turkish, adjusts preferences in chat, and sees only the final verified Turkish explanation plus inline visuals. Auto-triggers on any Turkish study, research, PDF/slide/document analysis, engineering explanation, visual/diagram request, memory query, or preference change."
+description: "Study and research workflow for Codex in T3 Code. Use when you are Codex and a Turkish-speaking user asks for study, research or document analysis, a diagram, past study topics, or a change of study preferences."
 ---
 
 # Tandem Study (Codex ⇄ Claude Opus in T3 Code)
@@ -62,7 +62,7 @@ When a new chat begins:
 2. **If missing (first run / setup):**
    - Create `~/TandemStudy/`, `~/TandemStudy/topics/`, `index.md`, `glossary.md`, `AGENTS.md`, and `CLAUDE.md` using `references/templates.md`.
    - Install or update the fenced `<!-- tandem-study:start --> ... <!-- tandem-study:end -->` auto-trigger block in `~/.codex/AGENTS.md` (append if the file already exists; never overwrite unrelated rules). This ensures every future Codex chat recognizes this workflow automatically without slash commands.
-   - Call `orchestrator_capabilities` once to verify a Claude provider (`driverKind: "claudeAgent"`) is enabled and detect the best available Opus model (prefer `claude-opus-5-5` with `effort: "high"`; otherwise pick the strongest `claude-opus-*` model listed).
+   - Call `orchestrator_capabilities` once to verify a Claude provider (`driverKind: "claudeAgent"`) is enabled and detect the best available Opus model (the newest `claude-opus-*` model listed, with `effort: "high"`).
    - If Claude is missing or disabled, explain in 3 short Turkish steps how to enable Claude in T3 Code Settings → Providers, and wait for the user to confirm.
    - Ask the 4 short Turkish onboarding questions from `references/templates.md` in **one** clean message (field, explanation style, English term rule, visual frequency).
    - Save the answers to `~/TandemStudy/preferences.md`. Confirm in 2–3 short Turkish lines that setup is done and tell them that from now on they can just open any new chat and talk naturally in Turkish (no commands needed).
@@ -115,7 +115,7 @@ If your follow-up adds **any** new example, physical analogy, rule of thumb, cal
 ### Phase 1: Delegate Analysis & Media Generation to Claude Opus
 
 1. Determine `<topic-slug>` (kebab-case, 2–5 words). Reuse an existing topic folder if the question belongs to one; otherwise create `~/TandemStudy/topics/<topic-slug>/{memory,media}/`.
-2. Read `preferences.md` for `claude_provider`, `claude_model`, and `claude_effort` (defaults: `claudeAgent`, `claude-opus-5-5`, `high`). Verify against `orchestrator_capabilities`.
+2. Read `preferences.md` for `claude_provider`, `claude_model`, and `claude_effort` (defaults: `claudeAgent`, the newest `claude-opus-*` model listed, `high`). Verify against `orchestrator_capabilities`.
 3. Check `topic-state.md`:
    - **If an active `claude_thread_id` exists for this topic in the current environment** and the user is continuing the same topic, you may send the new task via `t3_thread_send` (use `tool_search` to load `t3_thread_send` if deferred) so Claude keeps its loaded PDF context.
    - **Otherwise (new topic or first call):** Launch Claude with `delegate_task`:
